@@ -1,0 +1,79 @@
+spring:
+  #file_ip_port: http://22.69.178.240:8028/web
+  #file_url_path: /law
+  #file_path: /eflex/app/packages/nginx/html/dist/web/law/
+  #mp4_url_path: /mp4
+  #mp4_path: /eflex/app/packages/nginx/html/dist/web/mp4/
+#  file_ip_port: http://localhost:8028/web
+#  file_url_path: /law
+#  file_path: /usr/share/nginx/html/dist/web/law/
+#  mp4_url_path: /mp4
+#  mp4_path: /usr/share/nginx/html/dist/web/mp4/
+  file_ip_port: /web
+  file_url_path: /law
+  file_path: C:/web/law/
+  mp4_url_path: ./mp4
+  mp4_path:  C:/web/mp4/
+  img_url_path: /img
+  img_path:  C:/web/img/
+
+  data:
+#    mongodb:
+#      host: 127.0.0.1    # ip
+#      port: 27017            # 端口 默认27017
+#      database: t_file    # 数据库名
+  datasource:
+    #url: jdbc:mysql://127.0.0.1:3306/jt_exam_system?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true
+    url: jdbc:mysql://127.0.0.1:19166/pg_exam_system?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=Asia/Shanghai
+#    username: ENC(o+QQveuGnLRzD7U0krLatg==)
+#    password: ENC(WTpbnjg7usH/V1CYsRQUAdRv+pty+vli)
+    username: ENC(BcpJJqPkxZbz+QSBsLDUgQ==)
+    password: ENC(hSgnaLrSaM0qoTCZ/jePZLMF4rfkrEyU)
+    driver-class-name: com.mysql.jdbc.Driver
+    max-idle: 500 #指定连接池最大的空闲连接数量.
+    max-wait: 10000 #指定连接池等待连接返回的最大等待时间，毫秒单位.
+    min-idle: 5 #指定必须保持连接的最小值(For DBCP and Tomcat connection pools)
+    initial-size: 5 #指定启动连接池时，初始建立的连接数量
+    validation-query: SELECT 1 #指定获取连接时连接校验的sql查询语句.
+    test-on-borrow: false #获取连接时候验证，会影响性能
+    test-while-idle: true #当连接空闲时，是否执行连接测试.
+    time-between-eviction-runs-millis: 18800 #指定空闲连接检查、废弃连接清理、空闲连接池大小调整之间的操作时间间隔
+
+  #file_ip_port: http://192.168.2.223:1920/imdg/
+  #file_path: C:/test/file/
+
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+  configuration:
+    map-underscore-to-camel-case: true
+    auto-mapping-behavior: full
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    # mybatis-plus存放xml文件的目录
+  mapper-locations: classpath*:com/example/pgsql/mapper/xml/*.xml
+  # 沙箱账号
+  compression:
+    enabled: true
+    min-response-size: 10
+    mime-types: application/json,application/xml,application/javascript,text/html,text/xml,text/plain,application/javascript,text/css
+
+freemarker:
+  suffix: .ftl
+  content-type: text/html
+  charset: UTF-8
+  template-loader-path: classpath:/views/
+  settings:
+    classic_compatible: true
+jasypt:
+  encryptor:
+    password: foo
+server:
+  maxHttpHeaderSize: 31457280  #默认上传字节限制30M
+  tomcat:
+    max-threads: 100
+    max-http-header-size: 31457280
+
+  port: 8026
+

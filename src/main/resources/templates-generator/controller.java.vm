@@ -1,0 +1,133 @@
+package
+
+    ${package.Controller};
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+    ${entity};
+    ${table.serviceName};
+
+/**
+ * @auther ${author}
+ * @create ${cfg.dateTime}
+ * @describe $!{table.comment}前端控制器
+ */
+#if(${restControllerStyle})
+@RestController
+#else
+@Controller
+#end
+@RequestMapping("#if(${package.ModuleName})/${table.controllerName}#end")
+#if(${kotlin})
+class ${table.controllerName}#if(${superControllerClass}) : ${superControllerClass}()#end
+
+#else
+    #if(${superControllerClass})
+    public class ${table.controllerName} extends ${superControllerClass} {
+    #else
+    public class ${table.controllerName} {
+    #end
+
+@Autowired
+private ${table.serviceName} tservice;
+
+/**
+ * <p>
+ * 条件查询
+ * </p>
+ * @param condition
+ * @return
+ */
+@PostMapping("/query")
+public RespEntity query(@RequestBody ${entity} condition){
+        try{
+        QueryWrapper<${entity}> queryWrapper=new QueryWrapper();
+        queryWrapper.setEntity(condition);
+        return new RespEntity(RespCode.SUCCESS,tservice.list(queryWrapper));
+        }catch(Exception e){
+        return new RespEntity(RespCode.Fail,e.getMessage());
+        }
+        }
+
+
+/**
+ *
+ * <p>
+ * 分页
+ * </p>
+ * @param body
+ * @return
+ */
+@PostMapping("/page")
+public RespEntity page(@RequestBody ${entity} body){
+        try{
+        QueryWrapper queryWrapper=MybatisPlusKit.parseWhereSql(body.getCondition());
+        IPage<${entity}> page=new Page<>();
+        page.setCurrent(body.getPageNo());
+        page.setSize(body.getPageSize());
+        return new RespEntity(RespCode.SUCCESS,tservice.page(page,queryWrapper));
+        }catch(Exception e){
+        return new RespEntity(RespCode.Fail,e.getMessage());
+        }
+}
+
+
+/**
+  *
+  * <p>
+  *  新增
+  * </p>
+  * @param model
+  * @return
+  */
+@PostMapping("/save")
+@Transactional(rollbackFor = {Exception.class})
+public RespEntity save(@RequestBody ${entity} model){
+        tservice.save(model);
+        return new RespEntity(RespCode.SUCCESS,"新增成功!");
+        }
+
+/**
+ *
+ * <p>
+ *  更新
+ * </p>
+ * @param model
+ * @return
+ */
+@PostMapping("/update")
+@Transactional(rollbackFor = {Exception.class})
+public RespEntity update(@RequestBody ${entity} model){
+        tservice.updateById(model);
+        return new RespEntity(RespCode.SUCCESS,"更新成功!");
+        }
+
+
+/**
+* <p>
+* 删除
+* </p>
+*
+* @param
+* @return
+*/
+@PostMapping("/del")
+@Transactional(rollbackFor = {Exception.class})
+public RespEntity del(@RequestBody Map<String, String> param){
+        String[]idArray=StrUtil.split(param.get("ids"),",");
+        if(idArray.length< 1){
+        throw new BusinessException("删除操作失败，缺少删除数据");
+        }
+        for(String id:idArray){
+
+        tservice.removeById(id);
+        }
+        return new RespEntity(RespCode.SUCCESS,"删除成功!");
+        }
+        }
+#end
